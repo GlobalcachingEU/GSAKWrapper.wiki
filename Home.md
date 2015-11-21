@@ -14,3 +14,5 @@ Videos:
 [GSAKWrapper Collection video](https://www.youtube.com/watch?v=i4dapYR7RaQ)
 
 [GSAKWrapper Shapefiles video](https://www.youtube.com/watch?v=IBQi5hj4oSo) (download shapefiles from http://www.gadm.org/country)
+
+[GSAKWrapper scripting video](https://www.youtube.com/watch?v=ofB8tWAlAck)

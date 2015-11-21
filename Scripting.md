@@ -41,3 +41,42 @@ Default Filter script:
     }
 
 Importent to know is the way the filter is working.
+
+The script constructor:
+
+            public FilterScript()
+            {
+            }
+
+The constructor can be used to initialize script properties (default script has no property). See the Script with properties page for more information on how to implement properties.
+
+Prepare filter for execution:
+
+            public bool PrepareRun(ActionImplementation owner, Database.DBCon db, string tableName)
+            {
+                return true;
+            }
+
+The PrepareRun is called when the action flow is being started. Here you have the option to prepare for performing the actual filtering. There are 3 parameters:
+- owner
+- db
+- tableName
+Where owner is the ActionImplementation object that is executing the script. See Script ActionImplementation page for more information about this object. db Is the database connection (wrapper). tablename Is the table name assigned to this instance of the script. If you want to create a temp table, you need to prepend this name in order to prevent conflict with other instances of this script.
+
+Perfmong actual filtering:
+
+            public void Process(ActionImplementation owner, ActionImplementation.Operator op, string inputTableName, string targetTableName)
+            {
+            }
+
+This method is called if another blocj is connected to the output connector of this filter (like '<' or '='). There are 3 parameters:
+- owner
+- op
+- inputTableName
+- targetTableName
+Where owner is the ActionImplementation object that is executing the script. See Script ActionImplementation page for more information about this object.
+op is the operator like '>' or '>='.
+
+inputTableName is the input table that contains the GC codes entering the filter. The table has only one field 'gccode'. Note that the filter should always use this table to only act on the geocaches codes within this table.
+
+targetTableName is the table which holds the result of the filter with the corresponding operator. This table has only one field 'gccode' and can be the input table of another filter.

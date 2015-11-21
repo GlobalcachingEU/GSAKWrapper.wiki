@@ -1,4 +1,4 @@
-# Script with properties
+# Scripting with properties
 
 Scripts can have properties. These properties can then be set within the action flow editor. This way a filter can be reused multiple times within a flow with different property values. The constructor of the script can set the default values for the properties.
 

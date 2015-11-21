@@ -69,7 +69,7 @@ Perfmong actual filtering:
             {
             }
 
-This method is called if another blocj is connected to the output connector of this filter (like '<' or '='). There are 3 parameters:
+This method is called if another block is connected to the output connector of this filter (like '<' or '='). There are 3 parameters:
 - owner
 - op
 - inputTableName
@@ -80,3 +80,11 @@ op is the operator like '>' or '>='.
 inputTableName is the input table that contains the GC codes entering the filter. The table has only one field 'gccode'. Note that the filter should always use this table to only act on the geocaches codes within this table.
 
 targetTableName is the table which holds the result of the filter with the corresponding operator. This table has only one field 'gccode' and can be the input table of another filter.
+
+Finalize run:
+
+            public void FinalizeRun(ActionImplementation owner)
+            {
+            }
+
+This method is executed after all filters are processed. The resulting table with the geocache codes can be fond in the owner (owner.ActionInputTableName). This method is typically used for action scripts to perform the action on the geocaches that entered the action block.

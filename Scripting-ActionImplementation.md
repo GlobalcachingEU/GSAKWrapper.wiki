@@ -1,4 +1,4 @@
-# Script ActionImplementation
+# Scripting ActionImplementation
 
 An important object for scrpting is the owner of the script that is of type 'ActionImplementation'. The ActionImplementation contains properties and methods for database connection, table names and support methods. The most important ones will be listed here.
 

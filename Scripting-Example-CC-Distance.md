@@ -10,6 +10,7 @@ Notes:
             }
 
 - Only the operators '<=' and '>' are supported (but the others could easily be added)
+- Geocaches without CC will be ignored and not added to output table (whatever operator is selected)
 
 
 Script:
@@ -25,7 +26,6 @@ Script:
     namespace GSAKWrapper
     {
     	//Filters on the distance between geocache coordinates and corrected coordinates
-    	//NOTE: prefilter on HasCorrected first!
         public class FilterScript
         {
             public double Distance {get; set;}
@@ -45,10 +45,10 @@ Script:
             	switch(op)
                 {
             		case ActionImplementation.Operator.LessOrEqual:
-            			owner.SelectGeocachesOnWhereClause(inputTableName, targetTableName, string.Format("DIST(Caches.Latitude, Caches.Longitude, Corrected.kAfterLat, Corrected.kAfterLon) <= {0}", Distance.ToString(CultureInfo.InvariantCulture)), innerJoins: "left join Corrected on main.Caches.Code=Corrected.kCode");
+            			owner.SelectGeocachesOnWhereClause(inputTableName, targetTableName, string.Format("DIST(Caches.Latitude, Caches.Longitude, Corrected.kAfterLat, Corrected.kAfterLon) <= {0}", Distance.ToString(CultureInfo.InvariantCulture)), innerJoins: "inner join Corrected on main.Caches.Code=Corrected.kCode");
             			break;
             		case ActionImplementation.Operator.Larger:
-            			owner.SelectGeocachesOnWhereClause(inputTableName, targetTableName, string.Format("DIST(Caches.Latitude, Caches.Longitude, Corrected.kAfterLat, Corrected.kAfterLon) > {0}", Distance.ToString(CultureInfo.InvariantCulture)), innerJoins: "left join Corrected on main.Caches.Code=Corrected.kCode");
+            			owner.SelectGeocachesOnWhereClause(inputTableName, targetTableName, string.Format("DIST(Caches.Latitude, Caches.Longitude, Corrected.kAfterLat, Corrected.kAfterLon) > {0}", Distance.ToString(CultureInfo.InvariantCulture)), innerJoins: "inner join Corrected on main.Caches.Code=Corrected.kCode");
             			break;
             	}
             }

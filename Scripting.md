@@ -63,7 +63,7 @@ The PrepareRun is called when the action flow is being started. Here you have th
 - tableName
 Where owner is the ActionImplementation object that is executing the script. See Script ActionImplementation page for more information about this object. db Is the database connection (wrapper). tablename Is the table name assigned to this instance of the script. If you want to create a temp table, you need to prepend this name in order to prevent conflict with other instances of this script.
 
-Perfmong actual filtering:
+Perform actual filtering:
 
             public void Process(ActionImplementation owner, ActionImplementation.Operator op, string inputTableName, string targetTableName)
             {

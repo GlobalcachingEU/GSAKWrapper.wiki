@@ -16,3 +16,5 @@ Videos:
 [GSAKWrapper Shapefiles video](https://www.youtube.com/watch?v=IBQi5hj4oSo) (download shapefiles from http://www.gadm.org/country)
 
 [GSAKWrapper scripting video](https://www.youtube.com/watch?v=ofB8tWAlAck)
+
+[GSAKWrapper Online and Offline maps video](https://www.youtube.com/watch?v=myhx8bvnGGo)
